@@ -3,7 +3,7 @@ Katana is a Java application, distributed as a fat jar. Grab the latest release 
 # Prerequisites
 You will need
  - Java 11
- - SUDO privileges, if running on *nix. 
+ - SUDO privileges, if running on *nix.  
    **_NOTE:_** You _can_ use IPTables to redirect all port 80 traffic to an unprivileged port number if you do not wish to run Katana as root. : 
    <details>
        <summary>Here's an example which expects you to run Katana on port 8200</summary>
