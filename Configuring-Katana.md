@@ -98,7 +98,7 @@ The `static` servlet type allows you to serve an entire directory on a hostname.
 | `require_file_extensions` | Whether or not to to require file extensions, if you're serving a website and wish to be able to use `/about` instead of `/about.html` then enable this option. |
 
 <details>
-    <summary>Example File Servlet (Serves the contents of `www`)</summary>
+    <summary>Example Static Servlet (Serves the contents of `www`)</summary>
   
     {
         "type": "static",
@@ -133,7 +133,7 @@ The `proxy` servlet type allows you to dynamically forward requests to a differe
     <summary>Example Proxy Servlet (Proxies `localhost` to `https://example.com`, including the path)</summary>
   
     {
-        "type": "static",
+        "type": "proxy",
         "priority": 1,
         "hostnames": [
             "localhost",
