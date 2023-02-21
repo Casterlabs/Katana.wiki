@@ -21,4 +21,4 @@ Create a file called `start.sh` (for *nix) or `start.bat` (for Windows) and put 
 **_NOTE:_** *nix users will first have to run `chmod +x start.sh` on the script to make it double-clickable.
 
 # Next
-Head to [Configuring Katana](/Configuring Katana) to get Katana fully setup.
+Head to [Configuring Katana](https://github.com/Casterlabs/Katana/wiki/Configuring-Katana) to get Katana fully setup.
