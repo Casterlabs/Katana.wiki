@@ -36,7 +36,7 @@ All servlets have these properties:
 | `type`               | ...     | The type of servlet to use, see the types and their additional options down below.                |
 | `priority`           | 1       | The priority of this servlet, lower values have precedent over higher values.                     |
 | `hostnames`          | ["*"]   | The hostnames to match, e.g `example.com`, `*.example.org`. Use an asterix as wildcard.           |
-| `cors_allowed_hosts` | ["*"]   | The origin hostnames to add CORS headers for, by every configured hostname is added to this list. |
+| `cors_allowed_hosts` | ["*"]   | The origin hostnames to add CORS headers for, every configured hostname is automatically added to this list. |
 
 ## The File Servlet
 The `file` servlet type allows you to serve a file based on a regex path. For example, you may wish to expose a log file but not the entire logs folder, with this you can set path to `/my/logs/path.log` and the file to `/var/www/logs/whatever.log`.
