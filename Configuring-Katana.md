@@ -1,0 +1,33 @@
+**_NOTE:_** Katana will automatically create an example config file for you to base your setup on.
+
+The config file is a list of "listeners", each listener has it's own configuration and main port.
+
+# Configuring Katana
+| Property          | Default | Description                                                                                                                                                                                    |
+|-------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`            | http    | For future use ;)                                                                                                                                                                              |
+| `name`            | www     | The name of the server, for your use.                                                                                                                                                          |
+| `port`            | 80      | The port of the server, note that there will is a separate port field for SSL (`ssl.port`).                                                                                                    |
+| `logs_dir`        | ./logs  | The place where to put session logs. Session logs are created when a severe error occurs and are there to help you debug issues. You can disable this logging by setting this field to `null`. |
+| `debug_mode`      | false   | Enables debug mode, very spammy.                                                                                                                                                               |
+| `is_behind_proxy` | false   | Whether or not to trust the `X-Forwarded-For` header, enable this if you are behind another proxy such as Cloudflare or CloudFront.                                                            |
+| `servlets`        | ...     | The actual gravy of Katana, see the [Configuring Servlets](#Configuring-Servlets) section down below.                                                                                         |
+| `ssl`             | ...     | The SSL configuration, see the [Configuring SSL](#Configuring-SSL) section down below.                                                                                                         |
+
+# Configuring SSL
+| Property                | Default                                                                                                                                                                                                                                           | Description                                                                                                        |
+|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| `enabled`               | false                                                                                                                                                                                                                                             | Whether or not to enable SSL.                                                                                      |
+| `port`                  | 443                                                                                                                                                                                                                                               | The port of the server, note that this is separate from the http port (default 80).                                |
+| `force`                 | false                                                                                                                                                                                                                                             | Whether or not to forcefully redirect clients to port 443.                                                         |
+| `allow_insecure`        | true                                                                                                                                                                                                                                              | Whether or not to actually process any requests on the http port (default 80).                                     |
+| `dh_size`               | 2048                                                                                                                                                                                                                                              | The Diffie–Hellman key size for use in ECDH protocols. Values less than 2048 are considered insecure.              |
+| `enabled_cipher_suites` | ... | The list of cipher suites to use for SSL, note that the default list will get you an A on Qualys SSL Labs.                   |
+| `tls`                   | ...                                                                                                                                                                                                           | The SSL versions to use, note that `SSLv3`, `TLSv1`, and `TLSv1_1` are considered insecure and should not be used. |
+| `keystore`              |                                                                                                                                                                                                                                                   | The keystore file to use. Must be in JKS format.                                                                   |
+| `keystore_password`     |                                                                                                                                                                                                                                                   | The password for the aforementioned keystore file.                                                                 |
+
+
+# Configuring Servlets
+
+TODO
