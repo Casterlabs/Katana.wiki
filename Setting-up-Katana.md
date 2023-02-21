@@ -6,7 +6,7 @@ You will need
  - SUDO privileges, if running on *nix.  
    **_NOTE:_** You _can_ use IPTables to redirect all port 80 traffic to an unprivileged port number if you do not wish to run Katana as root.
    <details>
-       <summary>Here's an example which expects you to run Katana on port 8200</summary>
+       <summary>Here's an example which allows you to run Katana on port 8200 but still receive traffic on port 80.</summary>
   
     ```shell
     sudo iptables -I INPUT -j ACCEPT
