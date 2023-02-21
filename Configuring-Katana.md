@@ -30,4 +30,42 @@ The config file is a list of "listeners", each listener has it's own configurati
 
 # Configuring Servlets
 
-TODO
+All servlets have these properties:
+| Property             | Default | Description                                                                                       |
+|----------------------|---------|---------------------------------------------------------------------------------------------------|
+| `type`               | ...     | The type of servlet to use, see the types and their additional options down below.                |
+| `priority`           | 1       | The priority of this servlet, lower values have precedent over higher values.                     |
+| `hostnames`          | ["*"]   | The hostnames to match, e.g `example.com`, `*.example.org`. Use an asterix as wildcard.           |
+| `cors_allowed_hosts` | ["*"]   | The origin hostnames to add CORS headers for, by every configured hostname is added to this list. |
+
+## The File Servlet
+The `file` servlet type allows you to serve a file based on a regex path. For example, you may wish to expose a log file but not the entire logs folder, with this you can set path to `/my/logs/path.log` and the file to `/var/www/logs/whatever.log`.
+| Property | Description                                                                              |
+|----------|------------------------------------------------------------------------------------------|
+| `file`   | The file to serve. Cannot be a directory.                                                |
+| `path`   | The path to match, you can use regex to match paths dynamically. (e.g /thing/.*/log.log) |
+
+## The Redirect Servlet
+The `redirect` servlet type allows you to redirect an entire hostname to another URL.
+| Property       | Description                                  |
+|----------------|----------------------------------------------|
+| `redirect_url` | The URL to redirect the user to.             |
+| `include_path` | Whether or not to preserve the request path. |
+
+## The Static Servlet
+The `static` servlet type allows you to serve an entire directory on a hostname.
+| Property                  | Description                                                                                                                                                     |
+|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `directory`               | The directory to serve files from. Note that Katana will NOT serve and files from outside of this directory, only subdirectories.                               |
+| `require_file_extensions` | Whether or not to to require file extensions, if you're serving a website and wish to be able to use `/about` instead of `/about.html` then enable this option. |
+
+## The Proxy Servlet
+The `proxy` servlet type allows you to dynamically forward requests to a different http server with ease.
+| Property           | Description                                                                                                                                                                                                                                                                                                                                                             |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `proxy_url`        | The URL to proxy traffic to. Use `http` or `https`, websocket will automatically be rewritten to the appropriate protocol for you.                                                                                                                                                                                                                                      |
+| `proxy_path`       | The path to match. Set to `/.*` if you want to proxy the ENTIRE hostname.                                                                                                                                                                                                                                                                                               |
+| `include_path`     | Whether or not to include the request path in the final proxy url. There must only be ONE wildcard and it MUST be at the end of the URL. e.g If your `proxy_path` is set to `/subservice/.*` and your `proxy_url` is `http://localhost:1234` then requests made to `/subservice/directory/test.html` will get forwarded to `http://localhost:1234/directory/test.html`. |
+| `forward_ip`       | Whether or not to forward the user's IP to the proxy target, the IP will be appended to the [`X-Forwarded-For`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Forwarded-For) header.                                                                                                                                                                      |
+| `allow_http`       | Whether or not to process plain HTTP requests.                                                                                                                                                                                                                                                                                                                          |
+| `allow_websockets` | Whether or not to proxy WebSocket requests.                                                                                                                                                                                                                                                                                                                             |
