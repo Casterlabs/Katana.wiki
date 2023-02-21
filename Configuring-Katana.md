@@ -45,12 +45,46 @@ The `file` servlet type allows you to serve a file based on a regex path. For ex
 | `file`   | The file to serve. Cannot be a directory.                                                |
 | `path`   | The path to match, you can use regex to match paths dynamically. (e.g /thing/.*/log.log) |
 
+<details>
+    <summary>Example File Servlet (Serves the contents of `example.log` on /logs/example.log)</summary>
+  
+    {
+        "type": "file",
+        "priority": 1,
+        "hostnames": [
+            "*"
+        ],
+        "cors_allowed_hosts": [
+            "*"
+        ],
+        "file": "./example.log",
+        "path": "/logs/example.log"
+    }
+</details>
+
 ## The Redirect Servlet
 The `redirect` servlet type allows you to redirect an entire hostname to another URL.
 | Property       | Description                                  |
 |----------------|----------------------------------------------|
 | `redirect_url` | The URL to redirect the user to.             |
 | `include_path` | Whether or not to preserve the request path. |
+
+<details>
+    <summary>Example Redirect Servlet (Redirects `search.example.com` to `google.com`, preserving the path.)</summary>
+  
+    {
+        "type": "redirect",
+        "priority": 1,
+        "hostnames": [
+            "search.example.com"
+        ],
+        "cors_allowed_hosts": [
+            "*"
+        ],
+        "redirect_url": "https://google.com",
+        "include_path": true
+    }
+</details>
 
 ## The Static Servlet
 The `static` servlet type allows you to serve an entire directory on a hostname.
@@ -59,13 +93,52 @@ The `static` servlet type allows you to serve an entire directory on a hostname.
 | `directory`               | The directory to serve files from. Note that Katana will NOT serve and files from outside of this directory, only subdirectories.                               |
 | `require_file_extensions` | Whether or not to to require file extensions, if you're serving a website and wish to be able to use `/about` instead of `/about.html` then enable this option. |
 
+<details>
+    <summary>Example File Servlet (Serves the contents of `www`)</summary>
+  
+    {
+        "type": "static",
+        "priority": 1,
+        "hostnames": [
+            "*"
+        ],
+        "cors_allowed_hosts": [
+            "*"
+        ],
+        "directory": "./www",
+        "require_file_extensions": false
+    }
+</details>
+
 ## The Proxy Servlet
 The `proxy` servlet type allows you to dynamically forward requests to a different http server with ease.
 | Property           | Description                                                                                                                                                                                                                                                                                                                                                             |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `proxy_url`        | The URL to proxy traffic to. Use `http` or `https`, websocket will automatically be rewritten to the appropriate protocol for you.                                                                                                                                                                                                                                      |
-| `proxy_path`       | The path to match. Set to `/.*` if you want to proxy the ENTIRE hostname.                                                                                                                                                                                                                                                                                               |
+| `proxy_path`       | The path to match. Set to `null` if you want to proxy the ENTIRE hostname.                                                                                                                                                                                                                                                                                                |
 | `include_path`     | Whether or not to include the request path in the final proxy url. There must only be ONE wildcard and it MUST be at the end of the URL. e.g If your `proxy_path` is set to `/subservice/.*` and your `proxy_url` is `http://localhost:1234` then requests made to `/subservice/directory/test.html` will get forwarded to `http://localhost:1234/directory/test.html`. |
 | `forward_ip`       | Whether or not to forward the user's IP to the proxy target, the IP will be appended to the [`X-Forwarded-For`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Forwarded-For) header.                                                                                                                                                                      |
 | `allow_http`       | Whether or not to process plain HTTP requests.                                                                                                                                                                                                                                                                                                                          |
 | `allow_websockets` | Whether or not to proxy WebSocket requests.                                                                                                                                                                                                                                                                                                                             |
+
+<details>
+    <summary>Example Proxy Servlet (Proxies `localhost` to `https://example.com`, including the path)</summary>
+  
+    {
+        "type": "static",
+        "priority": 1,
+        "hostnames": [
+            "localhost",
+            "127.0.0.1"
+        ],
+        "cors_allowed_hosts": [
+            "*"
+        ],
+        "proxy_url": "https://example.com",
+        "proxy_path": null,
+        "include_path": true,
+        "forward_ip": true,
+        "allow_http": true,
+        "allow_websockets": true
+    }
+</details>
