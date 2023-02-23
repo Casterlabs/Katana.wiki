@@ -35,7 +35,7 @@ All servlets have these properties:
 | Property | Default | Description |
 |----------------------|---------|---------------------------------------------------------------------------------------------------|
 | `type` | ... | The type of servlet to use, see the types and their additional options down below. |
-| `priority` | 1 | The priority of this servlet, higher values have precedent over lower values. Note that your servlet list will be resorted BY priority when Katana starts. |
+| `priority` | 1 | The priority of this servlet, higher values have precedent over lower values. |
 | `hostnames` | ["*"] | The hostnames to match, e.g `example.com`, `*.example.org`. Use an asterix as wildcard. |
 | `cors_allowed_hosts` | ["*"] | The origin hostnames to add CORS headers for, every configured hostname is automatically added to this list. |
 
