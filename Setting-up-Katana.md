@@ -16,7 +16,7 @@ You will need
  - A text editor, Notepad++ and VSCode are good options, but anything which lets you edit `.json` files will do.
 
 # Setup
-Create a file called `start.sh` (for *nix) or `start.bat` (for Windows) and put `java -jar Katana.jar`. Put `Katana.jar` in the same folder as the newly created start script. Run the script and voilà, you've successfully run Katana! 
+Create a file called `start.sh` (for *nix) or `start.bat` (for Windows) and put `java -Xms1M -jar Katana.jar`. Put `Katana.jar` in the same folder as the newly created start script. Run the script and voilà, you've successfully run Katana! 
 
 **_NOTE:_** *nix users will first have to run `chmod +x start.sh` on the script to make it double-clickable.
 
