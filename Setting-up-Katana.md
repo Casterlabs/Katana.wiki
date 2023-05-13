@@ -10,8 +10,10 @@ You will need
   
     ```shell
     sudo iptables -I INPUT -j ACCEPT
-    sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to 8200
+    sudo iptables -t nat -A PREROUTING -p tcp -m tcp -i en0 --dport 80 -j REDIRECT --to-ports 8200
     ```
+
+    Make sure to change `en0` to your network adapter device.
    </details>
  - A text editor, Notepad++ and VSCode are good options, but anything which lets you edit `.json` files will do.
 
