@@ -26,8 +26,9 @@ The config file is a list of "listeners", each listener has it's own configurati
 | `dh_size`               | 2048    | The Diffie–Hellman key size for use in ECDH protocols. Values less than 2048 are considered insecure.              |
 | `enabled_cipher_suites` | ...     | The list of cipher suites to use for SSL, note that the default list will get you an A on Qualys SSL Labs.         |
 | `tls`                   | ...     | The SSL versions to use, note that `SSLv3`, `TLSv1`, and `TLSv1_1` are considered insecure and should not be used. |
-| `keystore`              |         | The keystore file to use. Must be in JKS format.                                                                   |
-| `keystore_password`     |         | The password for the aforementioned keystore file.                                                                 |
+| `certificate_file`              |         | The certificate to use. Usually "crt.pem"                                                                   |
+| `private_key_file`     |         | The private key to use. Usually "key.pem"                                                               |
+| `trust_chain_file`     |         | The chain of trust to use. Usually "chain.pem". Note, do not use any file called "chain-only."                                                               |
 
 # Configuring Servlets
 
