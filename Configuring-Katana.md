@@ -129,7 +129,7 @@ The `proxy` servlet type allows you to dynamically forward requests to a differe
 | `ignore_bad_ssl` | Whether or not to ignore invalid certificated on the proxy target, useful for using a self-signed cert on a local intranet. |
 | `forward_host` | Whether or not to forward the host header to the proxy target. |
 | `follow_redirects` | Whether or not the proxy client should follow redirects before sending the response to the user. The default (`false`) is considered "normal" behavior. |
-| `solve_for_ip` | This feature allows you to have a wildcard, say `*.example.com` and request a resource at `10-0-0-2.example.com` which will map to `10.0.0.2` (use the `{ip}` placeholder in the proxy url). It is strongly recommended you only allow a known range in your hostnames, such as `10-*.example.com` |
+| `solve_for_ip` | This feature allows you to have a wildcard, say `*.example.com`, and request a resource at `10-0-0-2.example.com` which will map to `10.0.0.2` (use the `{ip}` placeholder in the proxy url). It is strongly recommended you only allow a known range in your hostnames, such as `10-*.example.com` |
 
 <details>
     <summary>Example Proxy Servlet (Proxies `localhost` to `https://example.com`, including the path)</summary>
