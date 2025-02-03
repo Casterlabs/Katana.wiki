@@ -156,3 +156,65 @@ The `proxy` servlet type allows you to dynamically forward requests to a differe
         "solve_for_ip": false
     }
 </details>
+
+## The Echo Servlet
+
+The `echo` servlet will echo back the HTTP request in 1.1 format.
+| Property | Description |
+|----------------|----------------------------------------------|
+| N/A | N/A |
+
+<details>
+    <summary>Example Echo Servlet</summary>
+  
+    {
+        "type": "echo",
+        "priority": 1,
+        "hostnames": [
+            "echo.example.com"
+        ],
+        "cors_allowed_hosts": [
+            "*"
+        ]
+    }
+</details>
+
+## The WebhookToWS Servlet
+
+The `webhook_to_ws` servlet allows multiple machines to receive webhooks, over websocket.
+| Property | Description |
+|----------------|----------------------------------------------|
+| `path` | The path to match on the hostname. This is a startsWith operation. |
+| `websocket_secret` | The secret key websocket clients must use. |
+| `allowed_methods` | The allowed Webhook HTTP methods. |
+
+<details>
+    <summary>Example WebhookToWS Servlet</summary>
+  
+    {
+        "type": "webhook_to_ws",
+        "priority": 1,
+        "hostnames": [
+            "webhook.example.com"
+        ],
+        "cors_allowed_hosts": [
+            "*"
+        ],
+        "path": "/",
+        "websocket_secret": "abc123",
+        "allowed_methods": ["POST"]
+    }
+</details>
+
+<details>
+    <summary>WebhookToWS WebSocket Details</summary>
+  
+    WebSockets connect to the path they wish to receive events for. 
+    So if your `path` is set to `/` and a webhook comes in on `/user1` 
+    then you will receive events on `ws://<hostname>:<port>/user1`.
+
+    You will receive a JSON payload with the following properties: 
+    `request_id`, `method`, `body_b64`. The first websocket to reply 
+    will become the response. The reply format is as follows: 
+    `request_id`, `code` (http status code), `body_b64`, `headers` (key:value map).
+</details>
